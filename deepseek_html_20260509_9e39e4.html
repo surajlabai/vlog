@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>SURAJ AI | Welcome to My Vlog</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0f1e 0%, #0c1222 50%, #0a0f1e 100%);
+            font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Premium Animated Background */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 40%, rgba(0, 255, 255, 0.1), transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(128, 0, 255, 0.1), transparent 50%);
+            animation: bgShift 12s ease infinite;
+            pointer-events: none;
+        }
+
+        @keyframes bgShift {
+            0% { transform: translate(-10%, -10%); }
+            50% { transform: translate(10%, 10%); }
+            100% { transform: translate(-10%, -10%); }
+        }
+
+        /* Floating Orbs */
+        .orb1 {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: #00ffff;
+            filter: blur(80px);
+            opacity: 0.2;
+            top: -100px;
+            left: -100px;
+            animation: float 8s infinite alternate;
+            pointer-events: none;
+        }
+
+        .orb2 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: #a855f7;
+            filter: blur(80px);
+            opacity: 0.2;
+            bottom: -150px;
+            right: -150px;
+            animation: float 10s infinite alternate-reverse;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: rgba(15, 25, 45, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 3.5rem 4rem;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Text Container - Welcome to my Vlog */
+        .welcome-container {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            min-height: 120px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        /* Individual Letter Style - CRYSTAL CLEAR */
+        .letter {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffffff, #00ffff, #a855f7);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            opacity: 0;
+            transform: translateY(15px);
+            animation: letterAppear 0.3s ease forwards;
+        }
+
+        .welcome-container .letter {
+            font-size: 3.5rem;
+        }
+
+        @keyframes letterAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Space between words */
+        .space {
+            width: 12px;
+            display: inline-block;
+        }
+
+        /* Divider Line - Center */
+        .divider {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00ffff, #a855f7, transparent);
+            margin: 25px auto;
+            border-radius: 3px;
+        }
+
+        /* Button "See My Vlog" - Center */
+        .vlog-btn {
+            display: none;
+            margin: 20px auto;
+            padding: 16px 48px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #00ffff, #a855f7);
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            color: #0a0f1e;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 255, 255, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .vlog-btn.show {
+            display: inline-block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .vlog-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 255, 255, 0.5);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Brand - SURAJ AI • Learn & Grow - Center */
+        .brand {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: rgba(0, 255, 255, 0.6);
+            text-transform: uppercase;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0, 255, 255, 0.2);
+            display: inline-block;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .brand.show {
+            opacity: 1;
+        }
+
+        .brand span {
+            color: #a855f7;
+            font-weight: 600;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 650px) {
+            .glass-card {
+                padding: 2rem 1.5rem;
+            }
+            .welcome-container .letter {
+                font-size: 1.8rem;
+            }
+            .vlog-btn {
+                padding: 12px 32px;
+                font-size: 1rem;
+            }
+            .brand {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orb1"></div>
+    <div class="orb2"></div>
+
+    <div class="container">
+        <div class="glass-card">
+            <!-- Welcome to my Vlog - Center -->
+            <div id="welcomeText" class="welcome-container"></div>
+            
+            <!-- Divider Line -->
+            <div class="divider"></div>
+            
+            <!-- SEE MY VLOG Button - Center -->
+            <button id="vlogBtn" class="vlog-btn">🎬 SEE MY VLOG 🎬</button>
+            
+            <!-- SURAJ AI • Learn & Grow - Center -->
+            <div id="brand" class="brand"><span>SURAJ AI</span> • Learn & Grow</div>
+        </div>
+    </div>
+
+    <script>
+        const welcomeMsg = "Welcome to my Vlog";
+        const welcomeContainer = document.getElementById("welcomeText");
+        const button = document.getElementById("vlogBtn");
+        const brand = document.getElementById("brand");
+        
+        function showWelcomeText() {
+            welcomeContainer.innerHTML = "";
+            for(let i = 0; i < welcomeMsg.length; i++) {
+                const char = welcomeMsg[i];
+                const span = document.createElement("span");
+                if(char === " ") {
+                    span.className = "space";
+                    span.innerHTML = "&nbsp;&nbsp;";
+                } else {
+                    span.className = "letter";
+                    span.textContent = char;
+                }
+                span.style.animationDelay = `${i * 0.12}s`;
+                welcomeContainer.appendChild(span);
+            }
+            
+            // पूरा text आने के बाद button और brand show करो
+            const totalTime = welcomeMsg.length * 0.12 + 0.4;
+            setTimeout(() => {
+                button.classList.add("show");
+                brand.classList.add("show");
+            }, totalTime * 1000);
+        }
+        
+        // Start animation when page loads
+        showWelcomeText();
+        
+        // Button click handler
+        button.addEventListener("click", () => {
+            window.open("https://backlock2024.blogspot.com", "_blank");
+        });
+    </script>
+</body>
+</html>
